@@ -1,0 +1,10 @@
+[Unit]
+Description=Backup dir to first FTP server in network
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=user
+EnvironmentFile=/home/user/.backup_ftp.env
+ExecStart=/home/user/backup/backup.sh /home/user/data 192.0.2.0/24
