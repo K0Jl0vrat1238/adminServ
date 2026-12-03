@@ -428,32 +428,3 @@ ebpf_vfs_bytes_total{operation="write"} 1.041625e+06
 3. Практически освоены: tracepoints и kretprobes BCC, атомарные счётчики в eBPF maps, кастомные коллекторы prometheus_client, scrape-модель Prometheus, PromQL `rate()`, provisioning Grafana.
 4. Дополнения сверх задания (явно помечены): provisioning Grafana (§6) и генератор нагрузки (§8); для обоих описаны строгие варианты без них.
 
----
-
-## Приложение. Структура проекта
-
-```
-3ap/
-├── zadacha.md                  # текст задания
-├── plan.md                     # план выполнения
-├── report.md                   # этот отчёт
-├── exporter/
-│   └── ebpf_exporter.py        # BCC + prometheus_client (:9435)
-├── docker-compose.yml          # Prometheus + Grafana
-├── prometheus/
-│   └── prometheus.yml          # scrape-конфиг (5s)
-├── grafana/provisioning/
-│   ├── datasources/prometheus.yml
-│   └── dashboards/
-│       ├── provider.yml
-│       └── ebpf-dashboard.json # 7 панелей
-├── scripts/
-│   ├── run_exporter.sh         # запуск экспортёра от root + самопроверка
-│   └── loadgen.sh              # генератор нагрузки (дополнение)
-└── screenshots/
-    ├── 01-prometheus-target.png      # Prometheus: обе цели UP
-    ├── 02-grafan-dashboard.png       # дашборд Grafana целиком (7 панелей)
-    ├── 03-prometheus-graph.png       # PromQL rate(ebpf_disk_bytes_total[1m])
-    ├── 04-grafan-panel-disk.png      # панель дискового обмена крупно
-    └── 05-exporter-metricks.png      # curl :9435/metrics — формат экспозиции
-```
